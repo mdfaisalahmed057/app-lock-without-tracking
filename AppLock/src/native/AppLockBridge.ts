@@ -22,7 +22,7 @@ export interface AppLockSettings {
 }
 
 export interface PermissionStatus {
-  accessibilityEnabled: boolean;
+  usageAccessGranted: boolean;
   overlayEnabled: boolean;
   batteryOptimizationIgnored: boolean;
 }
@@ -66,7 +66,7 @@ interface NativeAppLockModule {
   ): Promise<boolean>;
   getInstalledApps(): Promise<InstalledApp[]>;
   getPermissionStatus(): Promise<PermissionStatus>;
-  openAccessibilitySettings(): void;
+  openUsageAccessSettings(): void;
   openOverlaySettings(): void;
   requestIgnoreBatteryOptimizations(): void;
   resetAll(): Promise<boolean>;
@@ -132,13 +132,13 @@ export const AppLockBridge = {
     nativeModule
       ? nativeModule.getPermissionStatus()
       : Promise.resolve({
-          accessibilityEnabled: false,
+          usageAccessGranted: false,
           overlayEnabled: false,
           batteryOptimizationIgnored: false,
         }),
 
-  openAccessibilitySettings: (): void =>
-    requireModule().openAccessibilitySettings(),
+  openUsageAccessSettings: (): void =>
+    requireModule().openUsageAccessSettings(),
 
   openOverlaySettings: (): void =>
     requireModule().openOverlaySettings(),

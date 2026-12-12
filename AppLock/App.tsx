@@ -40,7 +40,7 @@ export function App() {
     masterPinLength: 4,
   });
   const [permStatus, setPermStatus] = useState<PermissionStatus>({
-    accessibilityEnabled: false,
+    usageAccessGranted: false,
     overlayEnabled: false,
     batteryOptimizationIgnored: false,
   });
@@ -260,13 +260,17 @@ export function App() {
             <Text style={styles.headerTitle}>fuckOFF</Text>
             <Text style={styles.headerSub}>
               {settings.masterEnabled ? 'Protection Active' : 'Protection Paused'}
-              {!permStatus.accessibilityEnabled ? ' · Setup Required' : ''}
+              {!(permStatus.usageAccessGranted && permStatus.overlayEnabled)
+                ? ' · Setup Required'
+                : ''}
             </Text>
           </View>
           <View
             style={[
               styles.dotStatus,
-              permStatus.accessibilityEnabled && settings.masterEnabled
+              permStatus.usageAccessGranted &&
+              permStatus.overlayEnabled &&
+              settings.masterEnabled
                 ? styles.dotActive
                 : styles.dotMuted,
             ]}

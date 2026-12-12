@@ -1,6 +1,6 @@
 package com.applock
 
-import android.content.ComponentName
+import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -9,8 +9,8 @@ import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import android.os.Process
 import android.provider.Settings
-import android.text.TextUtils
 import android.util.Base64
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
@@ -38,6 +38,7 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
             return
         }
         storage.setMasterPin(pin)
+        syncMonitorService()
         promise.resolve(true)
     }
 
@@ -59,6 +60,7 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
     @ReactMethod
     fun setMasterEnabled(enabled: Boolean, promise: Promise) {
         storage.setMasterEnabled(enabled)
+        syncMonitorService()
         promise.resolve(true)
     }
 
@@ -139,17 +141,20 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun getPermissionStatus(promise: Promise) {
+        val usageGranted = isUsageAccessGranted()
+        val overlayGranted = Settings.canDrawOverlays(reactContext)
+        syncMonitorService()
         val map = Arguments.createMap().apply {
-            putBoolean("accessibilityEnabled", isAccessibilityServiceEnabled())
-            putBoolean("overlayEnabled", Settings.canDrawOverlays(reactContext))
+            putBoolean("usageAccessGranted", usageGranted)
+            putBoolean("overlayEnabled", overlayGranted)
             putBoolean("batteryOptimizationIgnored", isBatteryOptimizationIgnored())
         }
         promise.resolve(map)
     }
 
     @ReactMethod
-    fun openAccessibilitySettings() {
-        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+    fun openUsageAccessSettings() {
+        val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
         reactContext.startActivity(intent)
@@ -180,6 +185,7 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
     @ReactMethod
     fun resetAll(promise: Promise) {
         storage.clearAll()
+        AppLockMonitorService.stop(reactContext)
         promise.resolve(true)
     }
 
@@ -200,22 +206,35 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
         }
     }
 
-    private fun isAccessibilityServiceEnabled(): Boolean {
-        val expectedComponent = ComponentName(reactContext, AppLockAccessibilityService::class.java)
-        val enabledServices = Settings.Secure.getString(
-            reactContext.contentResolver,
-            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
-        ) ?: return false
-
-        val splitter = TextUtils.SimpleStringSplitter(':')
-        splitter.setString(enabledServices)
-        while (splitter.hasNext()) {
-            val componentName = ComponentName.unflattenFromString(splitter.next())
-            if (componentName != null && componentName == expectedComponent) {
-                return true
-            }
+    private fun syncMonitorService() {
+        val shouldRun = storage.isMasterEnabled() &&
+            storage.hasMasterPin() &&
+            isUsageAccessGranted() &&
+            Settings.canDrawOverlays(reactContext)
+        if (shouldRun) {
+            AppLockMonitorService.start(reactContext)
+        } else {
+            AppLockMonitorService.stop(reactContext)
         }
-        return false
+    }
+
+    private fun isUsageAccessGranted(): Boolean {
+        val appOps = reactContext.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                reactContext.packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                reactContext.packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
     }
 
     private fun isBatteryOptimizationIgnored(): Boolean {

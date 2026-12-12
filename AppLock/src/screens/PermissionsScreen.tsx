@@ -21,29 +21,37 @@ export function PermissionsScreen({
   onboardingMode = false,
   onContinue,
 }: PermissionsScreenProps) {
+  const ready = status.usageAccessGranted && status.overlayEnabled;
+
   return (
     <View style={styles.screen}>
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.content}>
         <Text style={styles.heading}>
-          {onboardingMode
-            ? 'Two quick permissions'
-            : 'App Permissions'}
+          {onboardingMode ? 'Quick setup permissions' : 'App Permissions'}
         </Text>
         <Text style={styles.sub}>
-          fuckOFF needs these phone permissions to know when you open a locked
-          app and show your PIN screen right away. We never save or share what
-          apps you use.
+          fuckOFF needs these permissions to detect when you open a locked app
+          and show your PIN screen right away. Nothing is ever saved or shared.
         </Text>
 
         <PermissionCard
           title="Detect When Locked Apps Open"
           badgeLabel="Required"
-          granted={status.accessibilityEnabled}
-          description="Lets fuckOFF see which app just opened so it can lock it instantly. Choose fuckOFF in the list and turn it on."
-          actionLabel="Turn On App Detection"
-          onAction={() => AppLockBridge.openAccessibilitySettings()}
+          granted={status.usageAccessGranted}
+          description="Allows fuckOFF to check which app just opened so it can lock it immediately. Find fuckOFF in Usage Access and turn it on."
+          actionLabel="Allow Usage Access"
+          onAction={() => AppLockBridge.openUsageAccessSettings()}
+        />
+
+        <PermissionCard
+          title="Show Lock Screen Over Apps"
+          badgeLabel="Required"
+          granted={status.overlayEnabled}
+          description="Lets fuckOFF display the PIN keypad on top of your locked apps."
+          actionLabel="Allow Display Over Apps"
+          onAction={() => AppLockBridge.openOverlaySettings()}
         />
 
         <PermissionCard
@@ -70,12 +78,12 @@ export function PermissionsScreen({
             onPress={onContinue}
             activeOpacity={0.85}>
             <Text style={styles.continueText}>
-              {status.accessibilityEnabled ? 'Continue' : 'Continue Anyway'}
+              {ready ? 'Continue' : 'Continue Anyway'}
             </Text>
           </TouchableOpacity>
-          {!status.accessibilityEnabled && (
+          {!ready && (
             <Text style={styles.skipHint}>
-              You can also turn on App Detection later in the Permissions tab.
+              Turn on both required permissions above so locking works right away.
             </Text>
           )}
         </View>
