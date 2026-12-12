@@ -211,9 +211,9 @@ class LockOverlayManager(
 
         val container = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
+            gravity = Gravity.CENTER
             setBackgroundColor(bgColor)
-            setPadding(dp(24), dp(56), dp(24), dp(32))
+            setPadding(dp(24), dp(32), dp(24), dp(32))
         }
 
         // App icon
@@ -352,7 +352,15 @@ class LockOverlayManager(
             grid.addView(btn, lp)
         }
 
-        container.addView(grid)
+        container.addView(
+            grid,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+            }
+        )
         return container
     }
 
