@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import {
   Animated,
   Easing,
+  Image,
+  ImageSourcePropType,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -14,21 +16,18 @@ interface WelcomeSplashScreenProps {
 
 interface OrbitApp {
   name: string;
-  bg: string;
-  fg: string;
-  mark: string;
-  border?: string;
+  icon: ImageSourcePropType;
 }
 
 const ORBIT_APPS: OrbitApp[] = [
-  { name: 'Instagram', bg: '#DD2A7B', fg: '#FFFFFF', mark: 'IG' },
-  { name: 'WhatsApp', bg: '#25D366', fg: '#FFFFFF', mark: 'WA' },
-  { name: 'Facebook', bg: '#1877F2', fg: '#FFFFFF', mark: 'f' },
-  { name: 'Snapchat', bg: '#FFFC00', fg: '#000000', mark: 'SC' },
-  { name: 'TikTok', bg: '#0B0B0F', fg: '#25F4EE', mark: '♪', border: '#FE2C55' },
-  { name: 'YouTube', bg: '#FF0000', fg: '#FFFFFF', mark: '▶' },
-  { name: 'Telegram', bg: '#229ED9', fg: '#FFFFFF', mark: '✈' },
-  { name: 'Gmail', bg: '#FFFFFF', fg: '#EA4335', mark: 'M' },
+  { name: 'Instagram', icon: require('../assets/icons/instagram.png') },
+  { name: 'WhatsApp', icon: require('../assets/icons/whatsapp.png') },
+  { name: 'Facebook', icon: require('../assets/icons/facebook.png') },
+  { name: 'Snapchat', icon: require('../assets/icons/snapchat.png') },
+  { name: 'TikTok', icon: require('../assets/icons/tiktok.png') },
+  { name: 'YouTube', icon: require('../assets/icons/youtube.png') },
+  { name: 'Telegram', icon: require('../assets/icons/telegram.png') },
+  { name: 'Gmail', icon: require('../assets/icons/gmail.png') },
 ];
 
 const ORBIT_SIZE = 280;
@@ -147,18 +146,7 @@ export function WelcomeSplashScreen({ onGetStarted }: WelcomeSplashScreenProps) 
                         transform: [{ rotate: counterSpin }],
                       },
                     ]}>
-                    <View
-                      style={[
-                        styles.appBadge,
-                        {
-                          backgroundColor: app.bg,
-                          borderColor: app.border ?? 'rgba(57, 198, 255, 0.35)',
-                        },
-                      ]}>
-                      <Text style={[styles.appMark, { color: app.fg }]}>
-                        {app.mark}
-                      </Text>
-                    </View>
+                    <Image source={app.icon} style={styles.appIcon} />
                   </Animated.View>
                 </React.Fragment>
               );
@@ -261,17 +249,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  appBadge: {
+  appIcon: {
     width: 42,
     height: 42,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  appMark: {
-    fontSize: 15,
-    fontWeight: '800',
+    borderRadius: 11,
   },
   centerAura: {
     position: 'absolute',
