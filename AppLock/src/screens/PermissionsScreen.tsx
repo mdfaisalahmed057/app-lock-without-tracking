@@ -55,15 +55,6 @@ export function PermissionsScreen({
           onAction={() => AppLockBridge.requestIgnoreBatteryOptimizations()}
         />
 
-        <PermissionCard
-          title="Show Lock Screen Over Apps"
-          badgeLabel="Optional"
-          granted={status.overlayEnabled}
-          description="Backup permission that lets fuckOFF display the PIN keypad on top of other apps."
-          actionLabel="Allow Display Over Apps"
-          onAction={() => AppLockBridge.openOverlaySettings()}
-        />
-
         <TouchableOpacity
           style={styles.refreshBtn}
           onPress={onRefresh}
