@@ -32,7 +32,7 @@ export function PermissionsScreen({
             : 'App Permissions'}
         </Text>
         <Text style={styles.sub}>
-          AppLock needs these phone permissions to know when you open a locked
+          fuckOFF needs these phone permissions to know when you open a locked
           app and show your PIN screen right away. We never save or share what
           apps you use.
         </Text>
@@ -41,16 +41,16 @@ export function PermissionsScreen({
           title="Detect When Locked Apps Open"
           badgeLabel="Required"
           granted={status.accessibilityEnabled}
-          description="Lets AppLock see which app just opened so it can lock it instantly. Choose AppLock in the list and turn it on."
+          description="Lets fuckOFF see which app just opened so it can lock it instantly. Choose fuckOFF in the list and turn it on."
           actionLabel="Turn On App Detection"
           onAction={() => AppLockBridge.openAccessibilitySettings()}
         />
 
         <PermissionCard
-          title="Keep AppLock Running"
+          title="Keep fuckOFF Running"
           badgeLabel="Recommended"
           granted={status.batteryOptimizationIgnored}
-          description="Stops your phone from turning AppLock off to save battery, so your apps stay locked all day."
+          description="Stops your phone from turning fuckOFF off to save battery, so your apps stay locked all day."
           actionLabel="Allow Background Running"
           onAction={() => AppLockBridge.requestIgnoreBatteryOptimizations()}
         />
@@ -59,7 +59,7 @@ export function PermissionsScreen({
           title="Show Lock Screen Over Apps"
           badgeLabel="Optional"
           granted={status.overlayEnabled}
-          description="Backup permission that lets AppLock display the PIN keypad on top of other apps."
+          description="Backup permission that lets fuckOFF display the PIN keypad on top of other apps."
           actionLabel="Allow Display Over Apps"
           onAction={() => AppLockBridge.openOverlaySettings()}
         />

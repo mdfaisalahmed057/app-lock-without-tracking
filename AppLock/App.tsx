@@ -257,7 +257,7 @@ export function App() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <View>
-            <Text style={styles.headerTitle}>AppLock</Text>
+            <Text style={styles.headerTitle}>fuckOFF</Text>
             <Text style={styles.headerSub}>
               {settings.masterEnabled ? 'Protection Active' : 'Protection Paused'}
               {!permStatus.accessibilityEnabled ? ' · Setup Required' : ''}

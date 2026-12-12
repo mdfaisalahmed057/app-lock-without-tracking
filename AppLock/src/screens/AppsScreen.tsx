@@ -75,7 +75,7 @@ export function AppsScreen({
           activeOpacity={0.8}>
           <View style={styles.masterTextWrap}>
             <Text style={styles.masterTitle}>
-              {masterEnabled ? 'AppLock is On' : 'AppLock is Paused'}
+              {masterEnabled ? 'fuckOFF is On' : 'fuckOFF is Paused'}
             </Text>
             <Text style={styles.masterSub}>
               {masterEnabled

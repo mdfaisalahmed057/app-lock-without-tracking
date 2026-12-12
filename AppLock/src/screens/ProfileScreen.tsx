@@ -57,9 +57,9 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Lock AppLock Now</Text>
+          <Text style={styles.cardTitle}>Lock fuckOFF Now</Text>
           <Text style={styles.cardDesc}>
-            Immediately require your PIN to open AppLock again.
+            Immediately require your PIN to open fuckOFF again.
           </Text>
           <TouchableOpacity
             style={styles.secondaryBtn}
@@ -70,7 +70,7 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Log Out & Reset AppLock</Text>
+          <Text style={styles.cardTitle}>Log Out & Reset fuckOFF</Text>
           <Text style={styles.cardDesc}>
             Verify your PIN to clear your Master PIN and unlock all apps. You
             will return to the Get Started screen.
@@ -84,10 +84,10 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Uninstall AppLock</Text>
+          <Text style={styles.cardTitle}>Uninstall fuckOFF</Text>
           <Text style={styles.cardDesc}>
             Verify your PIN first, then open Android's uninstall prompt to
-            remove AppLock from your phone.
+            remove fuckOFF from your phone.
           </Text>
           <TouchableOpacity
             style={styles.secondaryBtn}
@@ -112,7 +112,7 @@ export function ProfileScreen({
           }
           subtitle={
             pendingAction === 'uninstall'
-              ? 'Enter your Master PIN to allow uninstalling AppLock.'
+              ? 'Enter your Master PIN to allow uninstalling fuckOFF.'
               : 'Enter your Master PIN to log out and reset all locks.'
           }
           onVerifyPin={handlePinCheck}
