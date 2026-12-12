@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="accessibility_service_description">Detects when a locked app opens so AppLock can display your local lock screen immediately, without storing or tracking usage history.</string>
+</resources>
