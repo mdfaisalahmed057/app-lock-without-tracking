@@ -20,10 +20,9 @@ import { WelcomeSplashScreen } from './src/screens/WelcomeSplashScreen';
 import { PinGateScreen } from './src/screens/PinGateScreen';
 import { AppsScreen } from './src/screens/AppsScreen';
 import { PermissionsScreen } from './src/screens/PermissionsScreen';
-import { SettingsScreen } from './src/screens/SettingsScreen';
-import { LogoutScreen } from './src/screens/LogoutScreen';
+import { ProfileScreen } from './src/screens/ProfileScreen';
 
-type TabKey = 'apps' | 'permissions' | 'settings' | 'logout';
+type TabKey = 'apps' | 'profile';
 type OnboardingStep = 'splash' | 'permissions' | 'pin';
 
 export function App() {
@@ -180,16 +179,6 @@ export function App() {
     setSettings(prev => ({ ...prev, masterEnabled: enabled }));
   };
 
-  const handleToggleProtectSettings = async (enabled: boolean) => {
-    await AppLockBridge.setProtectSettings(enabled);
-    setSettings(prev => ({ ...prev, protectSettings: enabled }));
-  };
-
-  const handleChangeMasterPin = async (pin: string) => {
-    await AppLockBridge.setMasterPin(pin);
-    setSettings(prev => ({ ...prev, masterPinLength: pin.length }));
-  };
-
   const handleConfirmLogout = async () => {
     if (AppLockBridge.isSupported) {
       await AppLockBridge.resetAll();
@@ -296,25 +285,11 @@ export function App() {
               onSaveConfig={handleSaveAppConfig}
             />
           )}
-          {activeTab === 'permissions' && (
-            <PermissionsScreen
-              status={permStatus}
-              onRefresh={refreshPermissions}
-            />
-          )}
-          {activeTab === 'settings' && (
-            <SettingsScreen
-              settings={settings}
-              onToggleMaster={handleToggleMaster}
-              onToggleProtectSettings={handleToggleProtectSettings}
-              onChangeMasterPin={handleChangeMasterPin}
-              onLockAppNow={() => setUnlocked(false)}
-            />
-          )}
-          {activeTab === 'logout' && (
-            <LogoutScreen
+          {activeTab === 'profile' && (
+            <ProfileScreen
               expectedPinLength={settings.masterPinLength}
               onVerifyPin={pin => AppLockBridge.verifyMasterPin(pin)}
+              onLockNow={() => setUnlocked(false)}
               onConfirmLogout={handleConfirmLogout}
               onConfirmUninstall={handleConfirmUninstall}
             />
@@ -328,23 +303,9 @@ export function App() {
             onPress={() => setActiveTab('apps')}
           />
           <TabButton
-            label={
-              permStatus.accessibilityEnabled
-                ? 'Access'
-                : 'Access (!)'
-            }
-            active={activeTab === 'permissions'}
-            onPress={() => setActiveTab('permissions')}
-          />
-          <TabButton
-            label="Settings"
-            active={activeTab === 'settings'}
-            onPress={() => setActiveTab('settings')}
-          />
-          <TabButton
-            label="Log Out"
-            active={activeTab === 'logout'}
-            onPress={() => setActiveTab('logout')}
+            label="Profile"
+            active={activeTab === 'profile'}
+            onPress={() => setActiveTab('profile')}
           />
         </View>
       </SafeAreaView>
