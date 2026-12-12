@@ -85,7 +85,7 @@ android {
 
     namespace "com.applock"
     defaultConfig {
-        applicationId "com.fuckoff.applock"
+        applicationId "com.lockkar.applock"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -104,7 +104,7 @@ class AppLockMonitorService : Service() {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val channel = NotificationChannel(
                 channelId,
-                "fuckOFF Protection",
+                "Lock Kar Protection",
                 NotificationManager.IMPORTANCE_MIN
             ).apply {
                 setShowBadge(false)
@@ -120,7 +120,7 @@ class AppLockMonitorService : Service() {
         }
 
         val notification = builder
-            .setContentTitle("fuckOFF is active")
+            .setContentTitle("Lock Kar is active")
             .setContentText("Protecting your selected apps locally")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)
@@ -224,7 +224,7 @@ class AppLockMonitorService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "fuckoff_monitor_channel"
+        private const val CHANNEL_ID = "lockkar_monitor_channel"
         private const val NOTIFICATION_ID = 1001
         private const val POLL_INTERVAL_MS = 250L
         private const val EVENT_WINDOW_MS = 2000L

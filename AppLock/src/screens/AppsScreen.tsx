@@ -82,7 +82,7 @@ export function AppsScreen({
               Permissions needed for locking
             </Text>
             <Text style={styles.permAlertSub}>
-              Turn on both permissions below so fuckOFF can lock apps when they
+              Turn on both permissions below so Lock Kar can lock apps when they
               open.
             </Text>
             <View style={styles.permBtnRow}>
@@ -112,7 +112,7 @@ export function AppsScreen({
           activeOpacity={0.8}>
           <View style={styles.masterTextWrap}>
             <Text style={styles.masterTitle}>
-              {masterEnabled ? 'fuckOFF is On' : 'fuckOFF is Paused'}
+              {masterEnabled ? 'Lock Kar is On' : 'Lock Kar is Paused'}
             </Text>
             <Text style={styles.masterSub}>
               {masterEnabled
