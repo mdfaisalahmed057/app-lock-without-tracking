@@ -171,7 +171,7 @@ export function WelcomeSplashScreen({ onGetStarted }: WelcomeSplashScreenProps) 
           </View>
         </View>
 
-        <Text style={styles.title}>Lock Kar</Text>
+        <Text style={styles.title}>Lock Kar Be</Text>
         <Text style={styles.subtitle}>
           One lock protecting all your apps.{'\n'}
           100% offline with zero tracking.

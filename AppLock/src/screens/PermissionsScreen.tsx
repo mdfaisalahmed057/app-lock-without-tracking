@@ -32,7 +32,7 @@ export function PermissionsScreen({
           {onboardingMode ? 'Quick setup permissions' : 'App Permissions'}
         </Text>
         <Text style={styles.sub}>
-          Lock Kar needs these permissions to detect when you open a locked app
+          Lock Kar Be needs these permissions to detect when you open a locked app
           and show your PIN screen right away. Nothing is ever saved or shared.
         </Text>
 
@@ -40,7 +40,7 @@ export function PermissionsScreen({
           title="Detect When Locked Apps Open"
           badgeLabel="Required"
           granted={status.usageAccessGranted}
-          description="Allows Lock Kar to check which app just opened so it can lock it immediately. Find Lock Kar in Usage Access and turn it on."
+          description="Allows Lock Kar Be to check which app just opened so it can lock it immediately. Find Lock Kar Be in Usage Access and turn it on."
           actionLabel="Allow Usage Access"
           onAction={() => AppLockBridge.openUsageAccessSettings()}
         />
@@ -49,16 +49,16 @@ export function PermissionsScreen({
           title="Show Lock Screen Over Apps"
           badgeLabel="Required"
           granted={status.overlayEnabled}
-          description="Lets Lock Kar display the PIN keypad on top of your locked apps."
+          description="Lets Lock Kar Be display the PIN keypad on top of your locked apps."
           actionLabel="Allow Display Over Apps"
           onAction={() => AppLockBridge.openOverlaySettings()}
         />
 
         <PermissionCard
-          title="Keep Lock Kar Running"
+          title="Keep Lock Kar Be Running"
           badgeLabel="Recommended"
           granted={status.batteryOptimizationIgnored}
-          description="Stops your phone from turning Lock Kar off to save battery, so your apps stay locked all day."
+          description="Stops your phone from turning Lock Kar Be off to save battery, so your apps stay locked all day."
           actionLabel="Allow Background Running"
           onAction={() => AppLockBridge.requestIgnoreBatteryOptimizations()}
         />

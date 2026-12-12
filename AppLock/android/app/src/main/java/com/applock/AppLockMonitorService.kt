@@ -104,7 +104,7 @@ class AppLockMonitorService : Service() {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val channel = NotificationChannel(
                 channelId,
-                "Lock Kar Protection",
+                "Lock Kar Be Protection",
                 NotificationManager.IMPORTANCE_MIN
             ).apply {
                 setShowBadge(false)
@@ -120,7 +120,7 @@ class AppLockMonitorService : Service() {
         }
 
         val notification = builder
-            .setContentTitle("Lock Kar is active")
+            .setContentTitle("Lock Kar Be is active")
             .setContentText("Protecting your selected apps locally")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)

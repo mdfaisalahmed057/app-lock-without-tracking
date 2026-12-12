@@ -57,9 +57,9 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Lock Lock Kar Now</Text>
+          <Text style={styles.cardTitle}>Lock App Now</Text>
           <Text style={styles.cardDesc}>
-            Immediately require your PIN to open Lock Kar again.
+            Immediately require your PIN to open Lock Kar Be again.
           </Text>
           <TouchableOpacity
             style={styles.secondaryBtn}
@@ -70,7 +70,7 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Log Out & Reset Lock Kar</Text>
+          <Text style={styles.cardTitle}>Log Out & Reset Lock Kar Be</Text>
           <Text style={styles.cardDesc}>
             Verify your PIN to clear your Master PIN and unlock all apps. You
             will return to the Get Started screen.
@@ -84,10 +84,10 @@ export function ProfileScreen({
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Uninstall Lock Kar</Text>
+          <Text style={styles.cardTitle}>Uninstall Lock Kar Be</Text>
           <Text style={styles.cardDesc}>
             Verify your PIN first, then open Android's uninstall prompt to
-            remove Lock Kar from your phone.
+            remove Lock Kar Be from your phone.
           </Text>
           <TouchableOpacity
             style={styles.secondaryBtn}
@@ -112,7 +112,7 @@ export function ProfileScreen({
           }
           subtitle={
             pendingAction === 'uninstall'
-              ? 'Enter your Master PIN to allow uninstalling Lock Kar.'
+              ? 'Enter your Master PIN to allow uninstalling Lock Kar Be.'
               : 'Enter your Master PIN to log out and reset all locks.'
           }
           onVerifyPin={handlePinCheck}

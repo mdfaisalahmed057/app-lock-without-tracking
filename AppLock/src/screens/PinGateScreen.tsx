@@ -48,7 +48,7 @@ export function PinGateScreen({
       ? firstPin === null
         ? 'Choose a 4-digit PIN to protect your apps.'
         : 'Re-enter your 4-digit PIN to confirm.'
-      : 'Unlock Lock Kar to manage protected apps.');
+      : 'Unlock Lock Kar Be to manage protected apps.');
 
   const handleDigit = async (digit: string) => {
     if (busy) return;
