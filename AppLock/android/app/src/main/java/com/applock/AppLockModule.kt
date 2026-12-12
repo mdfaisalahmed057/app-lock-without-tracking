@@ -84,6 +84,7 @@ class AppLockModule(private val reactContext: ReactApplicationContext) :
             return
         }
         storage.setAppConfig(packageName, enabled, customPin, clearCustomPin, theme)
+        syncMonitorService()
         promise.resolve(true)
     }
 

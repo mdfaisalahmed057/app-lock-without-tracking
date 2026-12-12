@@ -11,9 +11,11 @@ import {
   View,
 } from 'react-native';
 import {
+  AppLockBridge,
   InstalledApp,
   LOCK_THEMES,
   LockThemeId,
+  PermissionStatus,
 } from '../native/AppLockBridge';
 import { AppConfigModal } from '../components/AppConfigModal';
 
@@ -21,6 +23,7 @@ interface AppsScreenProps {
   apps: InstalledApp[];
   loading: boolean;
   masterEnabled: boolean;
+  permStatus: PermissionStatus;
   onToggleMaster: (enabled: boolean) => Promise<void>;
   onRefresh: () => Promise<void>;
   onToggleLock: (app: InstalledApp, nextLocked: boolean) => Promise<void>;
@@ -37,6 +40,7 @@ export function AppsScreen({
   apps,
   loading,
   masterEnabled,
+  permStatus,
   onToggleMaster,
   onRefresh,
   onToggleLock,
@@ -66,9 +70,42 @@ export function AppsScreen({
   const themeLabel = (themeId: LockThemeId) =>
     LOCK_THEMES.find(t => t.id === themeId)?.label ?? 'Default Dark';
 
+  const missingPermissions =
+    !permStatus.usageAccessGranted || !permStatus.overlayEnabled;
+
   return (
     <View style={styles.container}>
       <View style={styles.controlsWrap}>
+        {missingPermissions && (
+          <View style={styles.permAlert}>
+            <Text style={styles.permAlertTitle}>
+              Permissions needed for locking
+            </Text>
+            <Text style={styles.permAlertSub}>
+              Turn on both permissions below so fuckOFF can lock apps when they
+              open.
+            </Text>
+            <View style={styles.permBtnRow}>
+              {!permStatus.usageAccessGranted && (
+                <TouchableOpacity
+                  style={styles.permBtn}
+                  onPress={() => AppLockBridge.openUsageAccessSettings()}
+                  activeOpacity={0.85}>
+                  <Text style={styles.permBtnText}>Allow Usage Access</Text>
+                </TouchableOpacity>
+              )}
+              {!permStatus.overlayEnabled && (
+                <TouchableOpacity
+                  style={styles.permBtn}
+                  onPress={() => AppLockBridge.openOverlaySettings()}
+                  activeOpacity={0.85}>
+                  <Text style={styles.permBtnText}>Allow Overlay</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        )}
+
         <TouchableOpacity
           style={[styles.masterBar, !masterEnabled && styles.masterBarPaused]}
           onPress={() => onToggleMaster(!masterEnabled)}
@@ -210,6 +247,42 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 14,
     paddingBottom: 10,
+  },
+  permAlert: {
+    backgroundColor: '#121212',
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
+    marginBottom: 12,
+  },
+  permAlertTitle: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  permAlertSub: {
+    color: '#A1A1AA',
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 10,
+  },
+  permBtnRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  permBtn: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  permBtnText: {
+    color: '#000000',
+    fontSize: 12,
+    fontWeight: '700',
   },
   masterBar: {
     flexDirection: 'row',

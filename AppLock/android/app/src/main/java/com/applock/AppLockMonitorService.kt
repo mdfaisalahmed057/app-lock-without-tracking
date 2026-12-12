@@ -175,23 +175,34 @@ class AppLockMonitorService : Service() {
 
     private fun queryLatestForegroundPackage(): String? {
         val now = System.currentTimeMillis()
-        val events = usageStatsManager.queryEvents(now - EVENT_WINDOW_MS, now) ?: return lastForegroundPackage
+        val events = usageStatsManager.queryEvents(now - EVENT_WINDOW_MS, now)
         val event = UsageEvents.Event()
         var latestPkg: String? = null
         var latestTime = 0L
 
-        while (events.hasNextEvent()) {
-            events.getNextEvent(event)
-            val isResumed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                event.eventType == UsageEvents.Event.ACTIVITY_RESUMED
-            } else {
-                @Suppress("DEPRECATION")
-                event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+        if (events != null) {
+            while (events.hasNextEvent()) {
+                events.getNextEvent(event)
+                val isResumed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    event.eventType == UsageEvents.Event.ACTIVITY_RESUMED
+                } else {
+                    @Suppress("DEPRECATION")
+                    event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+                }
+                if (isResumed && event.timeStamp >= latestTime) {
+                    latestTime = event.timeStamp
+                    latestPkg = event.packageName
+                }
             }
-            if (isResumed && event.timeStamp >= latestTime) {
-                latestTime = event.timeStamp
-                latestPkg = event.packageName
-            }
+        }
+
+        if (latestPkg == null && lastForegroundPackage == null) {
+            val stats = usageStatsManager.queryUsageStats(
+                UsageStatsManager.INTERVAL_DAILY,
+                now - 10_000L,
+                now
+            )
+            latestPkg = stats?.maxByOrNull { it.lastTimeUsed }?.packageName
         }
 
         if (latestPkg != null) {

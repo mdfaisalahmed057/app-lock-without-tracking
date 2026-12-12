@@ -59,7 +59,8 @@ class LockOverlayManager(
                 windowManager.addView(root, params)
                 overlayView = root
                 root.requestFocus()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                android.util.Log.e("fuckOFF", "Failed to add lock overlay", e)
                 overlayView = null
                 currentPackage = null
             }

@@ -283,6 +283,7 @@ export function App() {
               apps={apps}
               loading={loadingApps}
               masterEnabled={settings.masterEnabled}
+              permStatus={permStatus}
               onToggleMaster={handleToggleMaster}
               onRefresh={loadDashboardData}
               onToggleLock={handleToggleLock}
